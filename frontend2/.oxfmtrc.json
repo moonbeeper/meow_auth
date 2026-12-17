@@ -1,0 +1,9 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"ignorePatterns": [],
+	"svelte": true,
+	"useTabs": true,
+	"objectWrap": "collapse",
+	"experimentalOperatorPosition": "start",
+	"sortImports": { "newlinesBetween": false, "partitionByNewline": true }
+}
