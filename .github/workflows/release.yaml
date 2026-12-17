@@ -17,7 +17,7 @@ jobs:
       - uses: actions/create-github-app-token@v3
         id: clanker
         with:
-          client-id: ${{ vars.CLANKER_ID }}
+          client-id: ${{ secrets.CLANKER_ID }}
           private-key: ${{ secrets.CLANKER_PRIVATE_KEY }}
       - uses: googleapis/release-please-action@v4
         with:
