@@ -3,10 +3,9 @@
   "tag-separator": "/",
   "separate-pull-requests": true,
   "packages": {
-    ".": {
+    "server": {
       "release-type": "rust",
-      "component": "server",
-      "exclude-paths": ["frontend", "frontend2"]
+      "component": "server"
     },
     "frontend": {
       "release-type": "node",
