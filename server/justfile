@@ -1,0 +1,29 @@
+# migrate the database schema
+migrate:
+    # might not even be necessary buh
+    docker compose up -d --wait database mailpit
+    sqlx mig run
+
+# start the server in dev mode
+dev: migrate
+    WORK_ENV=development cargo run
+
+# regenerate .sqlx offline query data
+prepare: migrate
+    cargo sqlx prepare
+
+# build the server in release mode
+build:
+    SQLX_OFFLINE=true cargo build --profile dist
+
+clippy:
+    cargo clippy
+
+clippy-offline:
+    SQLX_OFFLINE=true cargo clippy
+
+fmt:
+    cargo fmt
+
+where:
+    pwd
